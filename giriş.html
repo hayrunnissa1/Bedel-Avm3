@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedel AVM – Giriş Yap</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Navbar ve Butonlar için senin özel rengin */
+        .navbar { background: #97870d !important; }
+        .btn--primary { background: #97870d !important; border-color: #97870d !important; }
+        .auth-card__logo span { color: #97870d !important; }
+        .link-text { color: #97870d; font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar__inner">
+            <a class="navbar__logo" href="#">Bedel<span>AVM</span></a>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-card__logo">Bedel<span>AVM</span></div>
+            <h1 class="auth-card__title">Giriş Yap</h1>
+            <p class="auth-card__sub">Alışverişe devam etmek için hesabınıza giriş yapın.</p>
+
+            <form action="/Kullanici/GirisYap" method="POST">
+                <div class="form-group">
+                    <label for="Email">E-posta</label>
+                    <input type="email" id="Email" name="Email" placeholder="ornek@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Sifre">Şifre</label>
+                    <input type="password" id="Sifre" name="Sifre" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--full">Giriş Yap</button>
+
+                <div class="divider">veya</div>
+
+                <div class="auth-card__footer">
+                    Hesabın yok mu? <br><br>
+                    <a href="kayit.html" class="btn btn--outline btn--full" style="color: #97870d; border-color: #97870d;">
+                        Yeni Hesap Oluştur
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BedelAVM</p>
+    </footer>
+</body>
+</html>

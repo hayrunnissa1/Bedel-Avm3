@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedel AVM – Anasayfa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ÜST MENÜ (NAVBAR) ===== -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a class="navbar__logo" href="index.html">Bedel<span>AVM</span></a>
+      <ul class="navbar__links">
+        <li><a href="index.html" data-page="index.html">Anasayfa</a></li>
+        <li><a href="kayit.html" data-page="kayit.html">Kayıt Ol / Giriş Yap</a></li>
+        <li>
+          <a href="sepet.html" data-page="sepet.html">
+            <button class="navbar__cart-btn">
+              🛒 Sepetim <span class="cart-badge">0</span>
+            </button>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== ANA GÖRSEL ALANI (HERO SLIDER) ===== -->
+  <section class="hero">
+    <div class="hero__slider">
+      <div class="hero__slide" style="background-image: url('avm.jpeg');"></div>
+      <div class="hero__slide" style="background-image: url('avm2.jpeg');"></div>
+      <div class="hero__slide" style="background-image: url('avm3.jpeg');"></div>
+    </div>
+
+    <div class="hero__content">
+      <h1 class="hero__title">Alışverişin En<br/><span>Akıllı</span> Adresi</h1>
+      <p class="hero__sub">Binlerce ürün, hızlı kargo ve güvenli ödeme ile seninle buluşuyor.</p>
+      <div class="hero__actions">
+        <a href="#products" class="btn btn--primary">🛍 Alışverişe Başla</a>
+        <a href="kayit.html" class="btn btn--outline">Ücretsiz Üye Ol</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ÖZELLİKLER BARI (FEATURES BAR) ===== -->
+  <div class="features-bar">
+    <div class="features-bar__inner">
+      <div class="feature-item">
+        <div class="feature-item__icon">🚚</div>
+        <div class="feature-item__title">Ücretsiz Kargo</div>
+        <div class="feature-item__sub">500 ₺ üzeri siparişlerde</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item__icon">🔒</div>
+        <div class="feature-item__title">Güvenli Ödeme</div>
+        <div class="feature-item__sub">SSL ile korumalı</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item__icon">↩️</div>
+        <div class="feature-item__title">Kolay İade</div>
+        <div class="feature-item__sub">30 gün ücretsiz iade</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item__icon">🎧</div>
+        <div class="feature-item__title">7/24 Destek</div>
+        <div class="feature-item__sub">Her an yanınızdayız</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANA İÇERİK ALANI ===== -->
+  <main class="section" id="products">
+    
+    <!-- Üst Başlık ve Sıralama (Sort) Bölümü -->
+    <div class="products-header">
+      <div>
+        <h2 class="section__title">Tüm Ürünler</h2>
+        <p class="section__sub">Aradığın her şey burada</p>
+      </div>
+      
+      <!-- Sağ Üst Köşedeki Sıralama Seçeneği -->
+      <div class="sort-wrapper">
+        <label for="product-sort">Sırala:</label>
+        <select id="product-sort" class="sort-select">
+          <option value="featured">Öne Çıkanlar</option>
+          <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+          <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+          <option value="rating">En Yükseğe Göre Değerlendirme</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filtre Paneli ve Ürün Alanının Düzeni -->
+    <div class="products-layout">
+      
+      <!-- Sol Taraf: Dar Filtre Paneli (Sidebar) -->
+      <aside class="filter-panel">
+
+        <!-- Cinsiyet Filtresi -->
+        <div class="filter-group">
+          <h3 class="filter-group__title">Cinsiyet</h3>
+          <ul class="filter-list">
+            <li><label><input type="radio" name="gender" value="all" checked> Tümünü Göster</label></li>
+            <li><label><input type="radio" name="gender" value="kadin"> Kadın</label></li>
+            <li><label><input type="radio" name="gender" value="erkek"> Erkek</label></li>
+            <li><label><input type="radio" name="gender" value="unisex"> Unisex</label></li>
+          </ul>
+        </div>
+
+        <!-- Kategoriler Filtresi -->
+        <div class="filter-group">
+          <h3 class="filter-group__title">Kategoriler</h3>
+          <ul class="filter-list">
+            <li><label><input type="checkbox" name="cat" value="elektronik"> Elektronik</label></li>
+            <li><label><input type="checkbox" name="cat" value="giyim"> Giyim & Moda</label></li>
+            <li><label><input type="checkbox" name="cat" value="ev"> Ev & Yaşam</label></li>
+            <li><label><input type="checkbox" name="cat" value="kozmetik"> Kozmetik</label></li>
+          </ul>
+        </div>
+
+        <!-- Beden Filtresi (Grid düzeniyle yan yana sığdırıldı) -->
+        <div class="filter-group">
+          <h3 class="filter-group__title">Beden</h3>
+          <ul class="filter-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;">
+            <li><label><input type="checkbox" name="size" value="xs"> XS</label></li>
+            <li><label><input type="checkbox" name="size" value="s"> S</label></li>
+            <li><label><input type="checkbox" name="size" value="m"> M</label></li>
+            <li><label><input type="checkbox" name="size" value="l"> L</label></li>
+            <li><label><input type="checkbox" name="size" value="xl"> XL</label></li>
+            <li><label><input type="checkbox" name="size" value="xxl"> XXL</label></li>
+          </ul>
+        </div>
+
+        <!-- Fiyat Aralığı Filtresi -->
+        <div class="filter-group">
+          <h3 class="filter-group__title">Fiyat Aralığı</h3>
+          <div class="price-inputs">
+            <input type="number" placeholder="En az" class="price-input">
+            <span>-</span>
+            <input type="number" placeholder="En çok" class="price-input">
+          </div>
+        </div>
+
+        <!-- Değerlendirme Filtresi -->
+        <div class="filter-group">
+          <h3 class="filter-group__title">Değerlendirme</h3>
+          <ul class="filter-list">
+            <li><label><input type="radio" name="rating" value="4"> 4 ⭐ ve üzeri</label></li>
+            <li><label><input type="radio" name="rating" value="3"> 3 ⭐ ve üzeri</label></li>
+          </ul>
+        </div>
+        
+        <button class="product-card__add" style="margin-top: 1rem; width: 100%;">Filtreleri Uygula</button>
+      </aside>
+
+      <!-- Sağ Taraf: Boş Grid Alanı (Ürünler JS ile buraya basılacak) -->
+      <div class="products-grid">
+        <!-- JS dinamik listeleme için hazır bekleyen temiz alan -->
+      </div> 
+
+    </div> <!-- .products-layout Sonu -->
+  </main>
+
+  <!-- ===== ALT BİLGİ (FOOTER) ===== -->
+  <footer>
+    <p>&copy; 2026 BedelAVM — Tüm hakları saklıdır. | <a href="#">Gizlilik</a> | <a href="#">Kullanım Koşulları</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

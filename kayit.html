@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bedel AVM – Kayıt Ol</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar__inner">
+            <a class="navbar__logo" href="index.html">Bedel<span>AVM</span></a>
+            <ul class="navbar__links">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="kayit.html" class="active">Kayıt Ol</a></li>
+                <li>
+                    <a href="sepet.html">
+                        <button class="navbar__cart-btn">
+                            🛒 Sepetim <span class="cart-badge">0</span>
+                        </button>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-card__logo">Bedel<span>AVM</span></div>
+            <h1 class="auth-card__title">Yeni Hesap Oluştur</h1>
+            <p class="auth-card__sub">Avantajlı alışveriş dünyasına hemen katıl!</p>
+
+            <form action="/Kullanici/KayitOl" method="POST" id="registerForm">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="Ad">Ad</label>
+                        <input type="text" id="Ad" name="Ad" placeholder="Adınız" required />
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="Soyad">Soyad</label>
+                        <input type="text" id="Soyad" name="Soyad" placeholder="Soyadınız" required />
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="Email">E-posta Adresi</label>
+                    <input type="email" id="Email" name="Email" placeholder="ornek@mail.com" required />
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Sifre">Şifre</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="Sifre" name="Sifre" placeholder="En az 6 karakter" required />
+                        <button type="button" class="toggle-pw" onclick="togglePassword('Sifre')">👁</button>
+                    </div>
+                    <div class="strength-bar"><div class="strength-bar__fill" id="strengthFill"></div></div>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="SifreTekrar">Şifre Tekrar</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="SifreTekrar" name="SifreTekrar" placeholder="Şifreyi onaylayın" required />
+                        <button type="button" class="toggle-pw" onclick="togglePassword('SifreTekrar')">👁</button>
+                    </div>
+                    <span class="error-msg"></span>
+                </div>
+
+                
+                <div class="terms-row">
+                    <input type="checkbox" id="Onay" name="Onay" required />
+                    <label for="Onay">
+                        <a href="#">Kullanım Koşullarını</a> kabul ediyorum.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--full">
+                    🚀 Kayıt İşlemini Tamamla
+                </button>
+
+                <div class="divider">veya</div>
+
+                <div class="auth-card__footer">
+                    Zaten üye misin? <a href="giriş.html"><strong>Giriş Yap</strong></a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BedelAVM — Tüm hakları saklıdır. | <a href="#">Gizlilik</a></p>
+    </footer>
+
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+
+</body>
+</html>
